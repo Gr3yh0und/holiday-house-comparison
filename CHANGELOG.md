@@ -11,6 +11,8 @@ the hand-backfilled `1.0.0`–`1.5.0` tags (§2), re-created from the previously
 
 ## [Unreleased]
 
+## [1.10.2] — 2026-11-29
+
 ### Changed
 - Dependencies: selenium 4.52.0 -> 4.54.0 (PR #22).
 
