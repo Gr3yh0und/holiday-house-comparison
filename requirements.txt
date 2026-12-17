@@ -6,5 +6,5 @@ selenium==4.54.0
 webdriver-manager
 undetected-chromedriver==3.5.5
 websockets==17.4
-curl-cffi>=0.17.0
+curl-cffi>=0.17.1
 pylint
