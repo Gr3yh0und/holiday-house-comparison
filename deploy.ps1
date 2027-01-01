@@ -223,7 +223,7 @@ Send-File "$AuthDir\login.php" "login.php"
 Send-File "$AuthDir\robots.txt" "robots.txt"
 Send-File "$PSScriptRoot\public\health.json" "health.json"
 # "Install app" on the phone. No login in front of them: a name and the icon, nothing private.
-foreach ($f in @("manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png")) {
+foreach ($f in @("manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fresh.js")) {
   Send-File "$PSScriptRoot\install\$f" $f
 }
 

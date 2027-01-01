@@ -2,6 +2,7 @@
 
 The same file in every Python app; only FOLDER and PAGES differ. New icons: infrastructure scripts/app-icons.py.
 """
+import hashlib
 import json
 import re
 import struct
@@ -29,7 +30,7 @@ class InstallApp(unittest.TestCase):
         # many apps share one host name: a scope of "/" would take the pages of the others too
         self.assertEqual((self.APP["start_url"], self.APP["scope"]), ("./", "./"))
         for icon in self.APP["icons"]:
-            self.assertRegex(icon["src"], r"^[a-z0-9-]+\.png$")
+            self.assertRegex(icon["src"], r"^[a-z0-9-]+\.png\?v=[0-9a-f]{8}$")
 
     def test_every_page_links_it_with_the_login_cookie(self):
         # without use-credentials the browser gets the login page in place of the file, and offers only a bookmark
@@ -38,6 +39,13 @@ class InstallApp(unittest.TestCase):
         for page in PAGES:
             self.assertRegex(page.read_text(encoding="utf-8"), link, page.name)
 
+    def test_the_thin_line_with_icon_and_version(self):
+        # an installed app has no browser title and no reload button (§17c, owner 2027-01-01)
+        for page in PAGES:
+            text = page.read_text(encoding="utf-8")
+            self.assertIn('<div class="app-line"><svg class="g-app-icon"', text, page.name)
+            self.assertRegex(text, r'<script src="[^"]*fresh\.js', "a new version loads by itself")
+
     def test_the_status_bar_has_the_colour_of_the_page(self):
         for page in PAGES:
             for colour in re.findall(r'<meta name="theme-color" content="(#[0-9a-fA-F]{6})"', page.read_text(encoding="utf-8")):
@@ -45,7 +53,10 @@ class InstallApp(unittest.TestCase):
 
     def test_the_icons_have_the_size_they_say(self):
         for icon in self.APP["icons"]:
-            head = (FOLDER / icon["src"]).read_bytes()[:26]
+            name, _, mark = icon["src"].partition("?v=")
+            data = (FOLDER / name).read_bytes()
+            self.assertEqual(mark, hashlib.sha256(data).hexdigest()[:8], "Chrome sees a new icon only by its name")
+            head = data[:26]
             self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n", icon["src"])
             width, height, _, colours = struct.unpack(">IIBB", head[16:26])
             self.assertEqual(f"{width}x{height}", icon["sizes"], icon["src"])
