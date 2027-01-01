@@ -15,6 +15,7 @@ public/index.html
 public/data.json
 public/health.json
 public/manifest.json
+public/fresh.js
 public/icon-*.png
 
 # Scraped cache

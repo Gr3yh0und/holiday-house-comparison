@@ -287,7 +287,7 @@ upload "$AUTH_DIR/login.php" "login.php"
 upload "$AUTH_DIR/robots.txt" "robots.txt"
 upload "$SCRIPT_DIR/public/health.json" "health.json"
 # "Install app" on the phone. No login in front of them: a name and the icon, nothing private.
-for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png; do
+for f in manifest.json icon-192.png icon-512.png icon-maskable-512.png fresh.js; do
   upload "$SCRIPT_DIR/install/$f" "$f"
 done
 

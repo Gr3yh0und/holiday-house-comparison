@@ -12,6 +12,9 @@ the hand-backfilled `1.0.0`–`1.5.0` tags (§2), re-created from the previously
 ## [Unreleased]
 
 ### Changed
+- On a phone one thin line at the top: icon, name and version, in place of the version pill (owner 2027-01-01, standard §17c).
+- An open page loads a new version by itself when you come back to it.
+- The names of the icon files change with the picture, so an installed app gets a new icon by itself.
 - New icon in the tab and on the phone: thin lines with a colour run on black, mountains (owner 2027-01-01, fits the icon pack LineX).
 
 ### Added
