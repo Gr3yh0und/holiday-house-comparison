@@ -11,6 +11,9 @@ the hand-backfilled `1.0.0`–`1.5.0` tags (§2), re-created from the previously
 
 ## [Unreleased]
 
+### Changed
+- New icon in the tab and on the phone: thin lines with a colour run on black, mountains (owner 2027-01-01, fits the icon pack LineX).
+
 ### Added
 - The app can be installed on an Android phone (Chrome menu, "Install app"): own icon, no address bar, start screen in its own colours (owner 2027-01-01, standard §17b).
 
