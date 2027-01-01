@@ -210,3 +210,11 @@ def test_sidebar_and_map_share_one_trip_palette(page):
 @pytest.mark.parametrize('bad', ["''", "'None'", "'kein datum'"])
 def test_format_date_never_returns_nan(page, bad):
     assert 'NaN' not in _run_function(page, 'formatDate', f'{bad}, "de-DE"')
+
+
+def test_render_puts_the_install_app_files_next_to_the_page(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(app_module, 'HEALTH_FILE', str(tmp_path / 'public' / 'health.json'))
+    app_module._render_site({}, {'trips': [], 'updated_at': '2027-01-01 00:00'}, 'test')  # pylint: disable=protected-access
+    for name in ('manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'):
+        assert (tmp_path / 'public' / name).is_file(), name
