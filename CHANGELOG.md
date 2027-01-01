@@ -11,6 +11,9 @@ the hand-backfilled `1.0.0`–`1.5.0` tags (§2), re-created from the previously
 
 ## [Unreleased]
 
+### Added
+- The app can be installed on an Android phone (Chrome menu, "Install app"): own icon, no address bar, start screen in its own colours (owner 2027-01-01, standard §17b).
+
 ## [1.10.2] — 2026-11-29
 
 ### Changed

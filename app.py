@@ -3,6 +3,7 @@ import json
 import os
 import random
 import re
+import shutil
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -38,6 +39,7 @@ else:
 CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
 VERSION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'VERSION')
 HEALTH_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'public', 'health.json')
+INSTALL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'install')
 HOMELAB_ENV = os.environ.get('HOMELAB_ENV', '/etc/homelab/holiday-house-comparison.env')
 CARTO_TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
 
@@ -713,6 +715,9 @@ def _render_site(data, cached, version):
         )
     with open('public/index.html', 'w', encoding='utf-8') as f:
         f.write(html_content)
+    # "Install app" on the phone: manifest and icons, next to the page.
+    for name in os.listdir(INSTALL_DIR):
+        shutil.copy2(os.path.join(INSTALL_DIR, name), os.path.join('public', name))
     _write_health(cached.get('status', 'ok'), cached['updated_at'])
     # Older builds wrote the raw scrape here; the page never reads it, and
     # anything left in public/ gets published.

@@ -14,6 +14,8 @@ __pycache__/
 public/index.html
 public/data.json
 public/health.json
+public/manifest.json
+public/icon-*.png
 
 # Scraped cache
 cache/
